@@ -1,46 +1,34 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ProductController;
 
 Route::get('/', function () {
-    $products = [
-        [
-            'id' => 1,
-            'name' => 'Mechanical Keyboard 65%',
-            'category' => 'Gadget',
-            'price' => 850000,
-            'badge' => 'HOT',
-            'badge_color' => 'bg-[#FF6B6B]',
-            'image' => 'https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=600&q=80',
-        ],
-        [
-            'id' => 2,
-            'name' => 'Hoodie Boxy Heavyweight',
-            'category' => 'Apparel',
-            'price' => 320000,
-            'badge' => 'BARU',
-            'badge_color' => 'bg-[#4ADE80]',
-            'image' => 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80',
-        ],
-        [
-            'id' => 3,
-            'name' => 'Tote Bag Kanvas Tebal',
-            'category' => 'Aksesoris',
-            'price' => 115000,
-            'badge' => '-20%',
-            'badge_color' => 'bg-[#FFDE00]',
-            'image' => 'https://images.unsplash.com/photo-1597484661643-2f5fef640dd1?auto=format&fit=crop&w=600&q=80',
-        ],
-        [
-            'id' => 4,
-            'name' => 'Headphone Wireless Retro',
-            'category' => 'Gadget',
-            'price' => 640000,
-            'badge' => 'LIMITED',
-            'badge_color' => 'bg-[#38BDF8]',
-            'image' => 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80',
-        ],
-    ];
+    return redirect()->route('products.index');
+});
 
-    return view('shop.index', compact('products'));
-})->name('shop.index');
+Route::resource('categories', CategoryController::class);
+Route::resource('products', ProductController::class);
+
+// Routes kategori
+Route::get('categories', [CategoryController::class, 'index'])->name('categories.index');
+Route::get('categories/create', [CategoryController::class, 'create'])->name('categories.create');
+Route::post('categories', [CategoryController::class, 'store'])->name('categories.store');
+Route::get('categories/{id}', [CategoryController::class, 'show'])->name('categories.show');
+Route::get('categories/{id}/edit', [CategoryController::class, 'edit'])->name('categories.edit');
+Route::put('categories/{id}', [CategoryController::class, 'update'])->name('categories.update');
+Route::delete('categories/{id}', [CategoryController::class, 'destroy'])->name('categories.destroy');
+
+// Routes produk
+Route::get('products', [ProductController::class, 'index'])->name('products.index');
+Route::get('products/create', [ProductController::class, 'create'])->name('products.create');
+Route::post('products', [ProductController::class, 'store'])->name('products.store');
+Route::get('products/{id}', [ProductController::class, 'show'])->name('products.show');
+Route::get('products/{id}/edit', [ProductController::class, 'edit'])->name('products.edit');
+Route::put('products/{id}', [ProductController::class, 'update'])->name('products.update');
+Route::delete('products/{id}', [ProductController::class, 'destroy'])->name('products.destroy');
+
+// Otomatis men-generate 7 rute CRUD (index, create, store, show, edit, update, destroy)
+// Route::resource('categories', CategoryController::class);
+// Route::resource('products', ProductController::class);
