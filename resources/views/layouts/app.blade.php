@@ -18,8 +18,8 @@
                         <i class="bi bi-grid-1x2-fill"></i>
                     </span>
                     <div>
-                        <span class="d-block lh-1" style="font-size: 1.05rem;">MuStore Admin</span>
-                        <small class="text-muted fw-normal" style="font-size: 0.72rem;">Bento Dashboard</small>
+                        <span class="d-block lh-1" style="font-size: 1.05rem;">MancheterUnitedStore Admin</span>
+                        <small class="text-muted fw-normal" style="font-size: 0.72rem;">Dashboard</small>
                     </div>
                 </a>
 
