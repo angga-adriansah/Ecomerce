@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --muh-green: #006837;
+    --muh-green-dark: #004624;
+    --muh-green-light: #0d8a4e;
+    --muh-green-tint: #e3f1e9;
+    --muh-gold: #f5b800;
+    --muh-gold-tint: #fff8e1;
+    --bento-bg: #f2f7f4;
+    --bento-surface: #ffffff;
+    --bento-border: #dce8e1;
+    --bento-text: #132a1e;
+    --bento-muted: #5c7267;
+    --bento-radius: 22px;
+    --bento-radius-sm: 14px;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bento-bg);
+    color: var(--bento-text);
+    min-height: 100vh;
+    padding-bottom: 3rem;
+}
+
+/* Floating Bento Navbar */
+.bento-navbar {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--bento-border);
+    border-radius: var(--bento-radius);
+    box-shadow: 0 4px 20px rgba(0, 104, 55, 0.05);
+    padding: 0.75rem 1.25rem;
+}
+
+.brand-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--muh-green), var(--muh-green-dark));
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 12px rgba(0, 104, 55, 0.25);
+}
+
+.bento-nav-link {
+    color: var(--bento-muted);
+    font-weight: 600;
+    padding: 0.55rem 1.1rem !important;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+}
+
+.bento-nav-link:hover {
+    color: var(--muh-green);
+    background-color: var(--muh-green-tint);
+}
+
+.bento-nav-link.active {
+    color: #ffffff !important;
+    background-color: var(--muh-green);
+    box-shadow: 0 4px 12px rgba(0, 104, 55, 0.2);
+}
+
+/* Core Bento Card */
+.bento-card {
+    background-color: var(--bento-surface);
+    border: 1px solid var(--bento-border);
+    border-radius: var(--bento-radius);
+    padding: 1.5rem;
+    box-shadow: 0 4px 20px rgba(0, 104, 55, 0.035);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.bento-card-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(0, 104, 55, 0.08);
+    border-color: #b7d7c5;
+}
+
+/* Bento Hero Tile (Hijau Muhammadiyah Gradient) */
+.bento-hero {
+    background: linear-gradient(135deg, var(--muh-green) 0%, var(--muh-green-dark) 100%);
+    color: #ffffff;
+    border: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.bento-hero::after {
+    content: "";
+    position: absolute;
+    right: -40px;
+    bottom: -40px;
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245, 184, 0, 0.28) 0%, rgba(255, 255, 255, 0) 70%);
+    pointer-events: none;
+}
+
+/* Soft Tint Bento Tiles */
+.bento-tint-green {
+    background-color: var(--muh-green-tint);
+    border-color: #c8e3d4;
+}
+
+.bento-tint-gold {
+    background-color: var(--muh-gold-tint);
+    border-color: #f3e2a9;
+}
+
+/* Icon Containers */
+.bento-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--bento-radius-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+}
+
+.bento-icon-green {
+    background-color: var(--muh-green-tint);
+    color: var(--muh-green);
+}
+
+.bento-icon-gold {
+    background-color: var(--muh-gold-tint);
+    color: #b88600;
+}
+
+/* Custom Buttons */
+.btn-muh {
+    background-color: var(--muh-green);
+    border-color: var(--muh-green);
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: 12px;
+    padding: 0.55rem 1.2rem;
+    transition: all 0.2s ease;
+}
+
+.btn-muh:hover {
+    background-color: var(--muh-green-dark);
+    border-color: var(--muh-green-dark);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(0, 104, 55, 0.22);
+}
+
+.btn-muh-soft {
+    background-color: var(--muh-green-tint);
+    border-color: transparent;
+    color: var(--muh-green-dark);
+    font-weight: 600;
+    border-radius: 12px;
+    padding: 0.55rem 1.2rem;
+    transition: all 0.2s ease;
+}
+
+.btn-muh-soft:hover {
+    background-color: #cfe6d9;
+    color: var(--muh-green-dark);
+}
+
+.btn-muh-gold {
+    background-color: var(--muh-gold);}

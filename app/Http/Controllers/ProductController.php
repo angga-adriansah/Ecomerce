@@ -12,8 +12,7 @@ class ProductController extends Controller
     public function index()
     {
         $products = Product::with('category')->get();
-        $totalCategories = Category::count();
-        return view('products.index', compact('products', 'totalCategories'));
+        return view('products.index', compact('products'));
     }
 
     // CREATE: Form tambah produk

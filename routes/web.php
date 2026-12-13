@@ -4,8 +4,9 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProductController;
 
+// Langsung memanggil layouts/app.blade.php sebagai halaman utama
 Route::get('/', function () {
-    return redirect()->route('products.index');
+    return view('layouts.app');
 });
 
 Route::resource('categories', CategoryController::class);
