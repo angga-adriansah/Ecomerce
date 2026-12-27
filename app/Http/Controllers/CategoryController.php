@@ -7,6 +7,13 @@ use Illuminate\Http\Request;
 
 class CategoryController extends Controller
 {
+    public function __construct()
+    {
+        // Membatasi agar HANYA Role Admin yang bisa mengeksekusi operasi penulisan data.
+        // User biasa (Role: user) masih bisa mengakses index dan show (karena tidak dimasukkan ke dalam only).
+        $this->middleware('role:admin')->only(['create', 'store', 'edit', 'update', 'destroy']);
+    }
+
     // READ: Menampilkan semua kategori
     public function index()
     {
